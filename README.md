@@ -8,7 +8,7 @@ Ce projet est construit avec **Next.js 14**, **Sanity CMS**, et **Framer Motion*
 
 ![Aperçu du site guelichweb.online](docs/apercu.jpg)
 
-### Ce que j'ai construit
+## Ce que j'ai construit
 
 - Conçu et développé le site de mon agence GUELICHWEB, en français et en anglais.
 - Branché un CMS (Sanity) pour publier les services, les réalisations et la centaine d'articles du blog sans toucher au code.

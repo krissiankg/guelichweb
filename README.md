@@ -6,6 +6,14 @@ Bienvenue sur le dépôt officiel de **Guelichweb**, une solution web moderne, p
 
 Ce projet est construit avec **Next.js 14**, **Sanity CMS**, et **Framer Motion** afin d’offrir une expérience utilisateur fluide et une gestion de contenu optimisée.
 
+![Aperçu du site guelichweb.online](docs/apercu.jpg)
+
+## Ce que j'ai construit
+
+- Conçu et développé le site de mon agence GUELICHWEB, en français et en anglais.
+- Branché un CMS (Sanity) pour publier les services, les réalisations et la centaine d'articles du blog sans toucher au code.
+- Optimisé le site pour le mobile, la vitesse et le référencement, avec un formulaire de contact relié à Resend.
+
 ---
 
 ## ✨ Fonctionnalités

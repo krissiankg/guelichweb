@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // DEPLOY_TARGET=vps builds a self-contained server (.next/standalone) for the OVH VPS.
+  ...(process.env.DEPLOY_TARGET === 'vps' ? { output: 'standalone' } : {}),
   async redirects() {
     return [
       {

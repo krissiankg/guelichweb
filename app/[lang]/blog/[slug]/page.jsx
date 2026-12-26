@@ -48,6 +48,8 @@ export async function generateMetadata({ params }) {
   })
 }
 
+const isAffiliateHref = (href = '') => /billing\.shinjiru\.com|try\.elevenlabs\.io/i.test(href)
+
 const components = {
   types: {
     image: ({ value }) => {
@@ -64,10 +66,14 @@ const components = {
         />
       )
 
+      const imgRel = value.sponsored || isAffiliateHref(value.link)
+        ? 'sponsored noopener noreferrer'
+        : 'noopener noreferrer'
+
       return (
         <div className="my-8 rounded-3xl overflow-hidden border border-white/10">
           {value.link ? (
-            <a href={value.link} target="_blank" rel="noopener noreferrer" className="block hover:opacity-90 transition-opacity">
+            <a href={value.link} target="_blank" rel={imgRel} className="block hover:opacity-90 transition-opacity">
               {ImgElement}
             </a>
           ) : (
@@ -91,9 +97,14 @@ const components = {
   marks: {
     strong: ({ children }) => <strong className="font-bold text-white">{children}</strong>,
     link: ({ children, value }) => {
-      const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined
+      const href = value?.href || ''
+      const rel = value?.sponsored || isAffiliateHref(href)
+        ? 'sponsored noopener noreferrer'
+        : !href.startsWith('/')
+          ? 'noreferrer noopener'
+          : undefined
       return (
-        <a href={value.href} rel={rel} className="text-primary hover:text-white transition-colors underline underline-offset-4 decoration-primary/50">
+        <a href={href} rel={rel} className="text-primary hover:text-white transition-colors underline underline-offset-4 decoration-primary/50">
           {children}
         </a>
       )
